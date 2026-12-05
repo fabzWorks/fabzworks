@@ -1,3 +1,4 @@
+
 import type { PortfolioProject } from "@/types";
 
 const img = (seed: string, w: number, h: number) =>
@@ -30,7 +31,7 @@ export const portfolioProjects: PortfolioProject[] = [
       { en: "Exportable financial reports (CSV/PDF)", ur: "قابلِ برآمد مالیاتی رپورٹس" },
       { en: "Role-based access for merchant staff", ur: "تاجر عملے کے لیے کردار پر مبنی رسائی" },
     ],
-    demoUrl: "https://nex-freight-global.vercel.app/",
+    demoUrl: "https://wasa-nine-vert.vercel.app/",
     githubUrl: "#",
     gallery: [
       { src: img("orbitpay-1", 900, 600), label: { en: "Dashboard Overview", ur: "ڈیش بورڈ کا جائزہ" } },
@@ -267,9 +268,178 @@ export const portfolioProjects: PortfolioProject[] = [
       { src: img("northbridge-2", 900, 600), label: { en: "Score Breakdown", ur: "اسکور کی تفصیل" } },
     ],
   },
+
+  // ---------------- NEW WEB PROJECTS ----------------
+  {
+    slug: "zahra-ali-beauty-atelier",
+    title: "Zahra Ali Beauty Atelier",
+    client: "Zahra Ali Beauty Atelier",
+    category: "web",
+    categoryLabel: { en: "Web Development", ur: "ویب ڈویلپمنٹ" },
+    summary: {
+      en: "A beauty salon website showcasing services, bridal packages, gallery and appointment enquiries.",
+      ur: "بیوٹی سیلون ویب سائٹ جس میں سروسز، برائیڈل پیکجز، گیلری اور اپائنٹمنٹ شامل ہیں۔",
+    },
+    description: {
+      en: "A professional beauty salon website where visitors can explore beauty services, bridal packages, gallery, team information and contact options.",
+      ur: "ایک پروفیشنل بیوٹی سیلون ویب سائٹ جہاں صارفین بیوٹی سروسز، برائیڈل پیکجز، گیلری اور رابطے کی معلومات دیکھ سکتے ہیں۔",
+    },
+    icon: "💄",
+    gradient: "from-[#b6532f] to-[#b8862f]",
+    cover: img("zahra-atelier-cover", 900, 600),
+    tech: [],
+    features: [
+      { en: "Beauty and bridal services", ur: "بیوٹی اور برائیڈل سروسز" },
+      { en: "Service packages and gallery", ur: "سروس پیکجز اور گیلری" },
+      { en: "Team and salon information", ur: "ٹیم اور سیلون کی معلومات" },
+      { en: "Appointment and contact options", ur: "اپائنٹمنٹ اور رابطے کی سہولت" },
+      { en: "WhatsApp contact support", ur: "واٹس ایپ رابطہ سپورٹ" },
+    ],
+    demoUrl: "https://zhara-ali-saloon.vercel.app/contact",
+    githubUrl: "#",
+    gallery: [
+      { src: img("zahra-atelier-1", 900, 600), label: { en: "Beauty Services", ur: "بیوٹی سروسز" } },
+      { src: img("zahra-atelier-2", 900, 600), label: { en: "Bridal Packages", ur: "برائیڈل پیکجز" } },
+      { src: img("zahra-atelier-3", 900, 600), label: { en: "Contact Page", ur: "کانٹیکٹ پیج" } },
+    ],
+  },
+  {
+    slug: "sugarloom-bakehouse",
+    title: "Sugarloom Bakehouse",
+    client: "Sugarloom Bakehouse",
+    category: "web",
+    categoryLabel: { en: "Web Development", ur: "ویب ڈویلپمنٹ" },
+    summary: {
+      en: "An online bakery website showcasing cakes, brownies, desserts and custom orders.",
+      ur: "آن لائن بیکری ویب سائٹ جس میں کیکس، براؤنیز، ڈیزرٹس اور کسٹم آرڈرز شامل ہیں۔",
+    },
+    description: {
+      en: "A bakery website designed to showcase baked products, product categories, best sellers, custom cake requests and delivery information.",
+      ur: "ایک بیکری ویب سائٹ جہاں بیکری مصنوعات، کیٹیگریز، بیسٹ سیلرز، کسٹم کیک آرڈرز اور ڈیلیوری معلومات موجود ہیں۔",
+    },
+    icon: "🍰",
+    gradient: "from-[#b6532f] to-[#b8862f]",
+    cover: img("sugarloom-cover", 900, 600),
+    tech: [],
+    features: [
+      { en: "Bakery product categories", ur: "بیکری پروڈکٹ کیٹیگریز" },
+      { en: "Best-selling products", ur: "زیادہ فروخت ہونے والی مصنوعات" },
+      { en: "Custom cake enquiries", ur: "کسٹم کیک کی درخواستیں" },
+      { en: "Delivery information", ur: "ڈیلیوری کی معلومات" },
+      { en: "Newsletter subscription", ur: "نیوز لیٹر سبسکرپشن" },
+    ],
+    demoUrl: "https://sugarloom-bake-house.vercel.app/",
+    githubUrl: "#",
+    gallery: [
+      { src: img("sugarloom-1", 900, 600), label: { en: "Homepage", ur: "ہوم پیج" } },
+      { src: img("sugarloom-2", 900, 600), label: { en: "Products", ur: "پروڈکٹس" } },
+      { src: img("sugarloom-3", 900, 600), label: { en: "Bakery Information", ur: "بیکری معلومات" } },
+    ],
+  },
+  {
+    slug: "wasa-rawalpindi-erp",
+    title: "WASA Rawalpindi ERP",
+    client: "WASA Rawalpindi",
+    category: "web",
+    categoryLabel: { en: "Web Development", ur: "ویب ڈویلپمنٹ" },
+    summary: {
+      en: "An enterprise ERP system for managing organizational operations and departments.",
+      ur: "ادارے کے مختلف شعبوں اور آپریشنز کو منظم کرنے کے لیے انٹرپرائز ERP سسٹم۔",
+    },
+    description: {
+      en: "A centralized ERP platform featuring organization dashboards, customer records, HR, payroll, procurement, inventory, asset management and accounts modules.",
+      ur: "ایک مرکزی ERP پلیٹ فارم جس میں آرگنائزیشن ڈیش بورڈ، کسٹمر ریکارڈز، HR، پے رول، پروکیورمنٹ، انوینٹری، اثاثوں اور اکاؤنٹس کے ماڈیولز شامل ہیں۔",
+    },
+    icon: "🏢",
+    gradient: "from-[#0f6e93] to-[#0d7a5f]",
+    cover: img("wasa-erp-cover", 900, 600),
+    tech: [],
+    features: [
+      { en: "Organization dashboard", ur: "آرگنائزیشن ڈیش بورڈ" },
+      { en: "Customer record management", ur: "کسٹمر ریکارڈ مینجمنٹ" },
+      { en: "HR and payroll management", ur: "HR اور پے رول مینجمنٹ" },
+      { en: "Procurement management", ur: "پروکیورمنٹ مینجمنٹ" },
+      { en: "Store and inventory management", ur: "اسٹور اور انوینٹری مینجمنٹ" },
+      { en: "Asset and accounts management", ur: "اثاثوں اور اکاؤنٹس کا انتظام" },
+    ],
+    demoUrl: "https://wasa-nine-vert.vercel.app/",
+    githubUrl: "#",
+    gallery: [
+      { src: img("wasa-erp-1", 900, 600), label: { en: "Dashboard", ur: "ڈیش بورڈ" } },
+      { src: img("wasa-erp-2", 900, 600), label: { en: "HR Management", ur: "HR مینجمنٹ" } },
+      { src: img("wasa-erp-3", 900, 600), label: { en: "Inventory", ur: "انوینٹری" } },
+    ],
+  },
+  {
+    slug: "nexfreight-global",
+    title: "NexFreight Global",
+    client: "NexFreight Global",
+    category: "web",
+    categoryLabel: { en: "Web Development", ur: "ویب ڈویلپمنٹ" },
+    summary: {
+      en: "A logistics and cargo platform for freight services, shipment tracking, sourcing and delivery.",
+      ur: "لاجسٹکس اور کارگو پلیٹ فارم جس میں فریٹ سروسز، شپمنٹ ٹریکنگ، سورسنگ اور ڈیلیوری شامل ہیں۔",
+    },
+    description: {
+      en: "A global logistics platform presenting cargo services, freight solutions, shipment tracking, product sourcing, online shopping and delivery services.",
+      ur: "ایک گلوبل لاجسٹکس پلیٹ فارم جہاں کارگو سروسز، فریٹ سلوشنز، شپمنٹ ٹریکنگ، پروڈکٹ سورسنگ، آن لائن شاپنگ اور ڈیلیوری کی سہولت موجود ہے۔",
+    },
+    icon: "🚚",
+    gradient: "from-[#0d7a5f] to-[#0f6e93]",
+    cover: img("nexfreight-cover", 900, 600),
+    tech: [],
+    features: [
+      { en: "Shipment tracking", ur: "شپمنٹ ٹریکنگ" },
+      { en: "Air, sea and road freight services", ur: "ایئر، سی اور روڈ فریٹ سروسز" },
+      { en: "Shipping quote requests", ur: "شپنگ کوٹ کی درخواست" },
+      { en: "Product sourcing", ur: "پروڈکٹ سورسنگ" },
+      { en: "Online shopping", ur: "آن لائن شاپنگ" },
+      { en: "Delivery services", ur: "ڈیلیوری سروسز" },
+    ],
+    demoUrl: "https://nex-freight-global.vercel.app/",
+    githubUrl: "#",
+    gallery: [
+      { src: img("nexfreight-1", 900, 600), label: { en: "Homepage", ur: "ہوم پیج" } },
+      { src: img("nexfreight-2", 900, 600), label: { en: "Shipment Tracking", ur: "شپمنٹ ٹریکنگ" } },
+      { src: img("nexfreight-3", 900, 600), label: { en: "Freight Services", ur: "فریٹ سروسز" } },
+    ],
+  },
+
+  // ---------------- NEW MOBILE APP ----------------
+  {
+    slug: "ali-raza-react-native-app",
+    title: "Ali Raza React Native App",
+    client: "Ali Raza",
+    category: "mobile",
+    categoryLabel: { en: "Mobile App Development", ur: "موبائل ایپ ڈویلپمنٹ" },
+    summary: {
+      en: "A mobile application project developed using React Native.",
+      ur: "ری ایکٹ نیٹو کے ذریعے تیار کردہ موبائل ایپلیکیشن پروجیکٹ۔",
+    },
+    description: {
+      en: "A React Native mobile application project. Visit the live project to explore the application.",
+      ur: "ری ایکٹ نیٹو میں تیار کردہ موبائل ایپلیکیشن۔ ایپلیکیشن دیکھنے کے لیے لائیو پروجیکٹ وزٹ کریں۔",
+    },
+    icon: "📱",
+    gradient: "from-[#0f6e93] to-[#5b6472]",
+    cover: img("ali-react-native-cover", 480, 960),
+    tech: ["React Native"],
+    features: [
+      { en: "React Native mobile application", ur: "ری ایکٹ نیٹو موبائل ایپلیکیشن" },
+    ],
+    demoUrl: "https://ali-raza-react-native.vercel.app/",
+    githubUrl: "#",
+    gallery: [
+      { src: img("ali-react-native-1", 480, 960), label: { en: "App Preview", ur: "ایپ پری ویو" } },
+      { src: img("ali-react-native-2", 480, 960), label: { en: "Application Screen", ur: "ایپلیکیشن اسکرین" } },
+    ],
+  },
 ];
 
-export const portfolioCategories: { key: "all" | "web" | "mobile" | "ai"; label: { en: string; ur: string } }[] = [
+export const portfolioCategories: {
+  key: "all" | "web" | "mobile" | "ai";
+  label: { en: string; ur: string };
+}[] = [
   { key: "all", label: { en: "All Work", ur: "تمام کام" } },
   { key: "web", label: { en: "Web Development", ur: "ویب ڈویلپمنٹ" } },
   { key: "mobile", label: { en: "Mobile Apps", ur: "موبائل ایپس" } },
