@@ -3,6 +3,7 @@ import type { TeamMember } from "@/types";
 import Badge from "@/components/atoms/Badge";
 import Bi from "@/components/atoms/Bi";
 import { ui } from "@/lib/i18n";
+import PersonAvatar from "@/components/molecules/PersonAvatar";
 
 const iconMap = {
   linkedin: Link2,
@@ -15,23 +16,16 @@ export default function TeamMemberContent({ member }: { member: TeamMember }) {
   return (
     <div>
       <div className="flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-left rtl:sm:text-right sm:gap-5">
-        <div className="h-24 w-24 shrink-0 overflow-hidden rounded-3xl shadow-lg ring-1 ring-[var(--border)]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={member.photo} alt={member.name} className="h-full w-full object-cover" />
-        </div>
+        <PersonAvatar name={member.name} photo={member.photo} className="h-24 w-24 shrink-0 rounded-3xl shadow-lg ring-1 ring-[var(--border)]" />
         <div className="mt-4 sm:mt-1">
           <h1 className="text-2xl font-bold text-[var(--text)]">{member.name}</h1>
           <p className="text-sm font-medium text-[var(--accent)]">
             <Bi t={member.role} />
           </p>
-          <div className="mt-3 flex flex-wrap justify-center gap-3 text-xs text-[var(--text-faint)] sm:justify-start">
-            <span className="flex items-center gap-1.5">
-              <Briefcase size={13} /> <Bi t={member.experience} />
-            </span>
-            <span className="flex items-center gap-1.5">
-              <MapPin size={13} /> <Bi t={member.location} />
-            </span>
-          </div>
+          {(member.experience || member.location) && <div className="mt-3 flex flex-wrap justify-center gap-3 text-xs text-[var(--text-faint)] sm:justify-start">
+            {member.experience && <span className="flex items-center gap-1.5"><Briefcase size={13} /> <Bi t={member.experience} /></span>}
+            {member.location && <span className="flex items-center gap-1.5"><MapPin size={13} /> <Bi t={member.location} /></span>}
+          </div>}
         </div>
       </div>
 
@@ -39,7 +33,7 @@ export default function TeamMemberContent({ member }: { member: TeamMember }) {
         <Bi t={member.longBio} />
       </p>
 
-      <div className="mt-6">
+      {!!member.skills?.length && <div className="mt-6">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-faint)]">
           <Bi t={ui.skills} />
         </h2>
@@ -50,17 +44,18 @@ export default function TeamMemberContent({ member }: { member: TeamMember }) {
             </Badge>
           ))}
         </div>
-      </div>
+      </div>}
 
-      <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-6">
+      {(member.email || member.socials?.length) && <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-6">
+        {member.email &&
         <a
           href={`mailto:${member.email}`}
           className="ltr-preserve flex items-center gap-2 text-sm text-[var(--text-muted)] hover:text-[var(--accent)]"
         >
           <Mail size={15} /> {member.email}
-        </a>
+        </a>}
         <div className="flex gap-2 sm:ml-auto">
-          {member.socials.map((s) => {
+          {member.socials?.map((s) => {
             const Icon = iconMap[s.icon];
             return (
               <a
@@ -75,7 +70,7 @@ export default function TeamMemberContent({ member }: { member: TeamMember }) {
             );
           })}
         </div>
-      </div>
+      </div>}
     </div>
   );
 }

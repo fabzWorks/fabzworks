@@ -13,11 +13,7 @@ import { portfolioProjects } from "@/data/portfolio";
 import { ui } from "@/lib/i18n";
 
 export default function PortfolioPreview() {
-  const featured = [
-    portfolioProjects.find((p) => p.category === "web"),
-    portfolioProjects.find((p) => p.category === "mobile"),
-    portfolioProjects.find((p) => p.category === "ai"),
-  ].filter(Boolean) as typeof portfolioProjects;
+  const featured = portfolioProjects.slice(0, 3);
 
   return (
     <section className="py-20 sm:py-28 bg-[var(--bg-elevated)] border-y border-[var(--border)]">

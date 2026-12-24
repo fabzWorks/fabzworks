@@ -11,16 +11,20 @@ export default function ImageFrame({
   src,
   alt,
   category,
+  device,
+  url,
   className,
   priority,
 }: {
   src: string;
   alt: string;
   category: PortfolioCategory;
+  device?: "desktop" | "mobile";
+  url?: string;
   className?: string;
   priority?: boolean;
 }) {
-  if (category === "mobile") {
+  if (category === "mobile" || device === "mobile") {
     return (
       <div className={cn("flex justify-center", className)}>
         <div className="relative w-[190px] rounded-[2rem] border-[6px] border-[var(--text)]/90 bg-[var(--text)]/90 p-1.5 shadow-xl sm:w-[220px]">
@@ -47,7 +51,7 @@ export default function ImageFrame({
         <span className="h-2 w-2 rounded-full bg-amber-400/70" />
         <span className="h-2 w-2 rounded-full bg-emerald-400/70" />
         <span className="ml-2 flex-1 truncate rounded-full bg-[var(--bg)] px-3 py-0.5 text-center text-[10px] text-[var(--text-faint)] ltr-preserve">
-          fabzworks.app
+          {url ? url.replace(/^https?:\/\//, "").split("/")[0] : "fabzworks.app"}
         </span>
       </div>
       <div className="aspect-[16/10] overflow-hidden bg-[var(--bg)]">

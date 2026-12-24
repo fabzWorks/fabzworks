@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Container from "@/components/atoms/Container";
 import BackLink from "@/components/molecules/BackLink";
+import LocalizedDate from "@/components/molecules/LocalizedDate";
 import Bi from "@/components/atoms/Bi";
 import { blogPosts } from "@/data/blog";
 import { ui } from "@/lib/i18n";
@@ -19,14 +20,6 @@ export async function generateMetadata({
   const post = blogPosts.find((p) => p.slug === slug);
   if (!post) return {};
   return { title: post.title.en, description: post.excerpt.en };
-}
-
-function formatDate(d: string) {
-  return new Date(d).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
 }
 
 export default async function BlogDetailPage({
@@ -55,7 +48,7 @@ export default async function BlogDetailPage({
             <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-1 font-semibold text-[var(--accent)]">
               <Bi t={post.tag} />
             </span>
-            <span className="ltr-preserve">{formatDate(post.date)}</span>
+            <span className="ltr-preserve"><LocalizedDate date={post.date} /></span>
             <span>·</span>
             <span><Bi t={post.read} /></span>
           </div>

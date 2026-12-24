@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  src: url("/fonts/NotoNastaliqUrdu-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  src: url("/fonts/NotoNastaliqUrdu-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 /* ============================================================
    FabzWorks Design Tokens
    Signature: the logo's cascading pixel-block arrow motif is
@@ -190,7 +206,21 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .font-urdu {
-  line-height: 2.1;
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+
+.font-urdu :is(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.65;
+}
+
+.font-urdu .ltr-preserve {
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+}
+
+.language-pending body {
+  visibility: hidden;
 }
 
 [dir="rtl"] .ltr-preserve {

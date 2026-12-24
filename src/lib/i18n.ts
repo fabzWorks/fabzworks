@@ -13,7 +13,6 @@ export const ui = {
   viewAll: { en: "View All", ur: "سب دیکھیں" } as Bi,
   viewAllServices: { en: "View All Services", ur: "تمام سروسز دیکھیں" } as Bi,
   viewFullPortfolio: { en: "View Full Portfolio", ur: "مکمل پورٹ فولیو دیکھیں" } as Bi,
-  viewAllCaseStudies: { en: "View All Case Studies", ur: "تمام کیس اسٹڈیز دیکھیں" } as Bi,
   meetFullTeam: { en: "Meet the Full Team", ur: "پوری ٹیم سے ملیں" } as Bi,
   visitBlog: { en: "Visit the Blog", ur: "بلاگ ملاحظہ کریں" } as Bi,
   applyNow: { en: "Apply Now", ur: "ابھی اپلائی کریں" } as Bi,
@@ -27,7 +26,6 @@ export const ui = {
   exploreServices: { en: "Explore Services", ur: "سروسز دیکھیں" } as Bi,
   allTeamMembers: { en: "All team members", ur: "تمام ٹیم اراکین" } as Bi,
   allServices: { en: "All services", ur: "تمام سروسز" } as Bi,
-  allCaseStudies: { en: "All case studies", ur: "تمام کیس اسٹڈیز" } as Bi,
   allPosts: { en: "All posts", ur: "تمام پوسٹس" } as Bi,
   allOpenRoles: { en: "All open roles", ur: "تمام آسامیاں" } as Bi,
   allPortfolioWork: { en: "All portfolio work", ur: "تمام پورٹ فولیو" } as Bi,
@@ -56,25 +54,23 @@ export const ui = {
 
   portfolioEyebrow: { en: "Portfolio", ur: "پورٹ فولیو" } as Bi,
   portfolioHomeTitle: {
-    en: "Web, mobile & AI — see it before you commission it",
-    ur: "ویب، موبائل اور اے آئی — کام سونپنے سے پہلے خود دیکھیں",
+    en: "Live websites, ready to explore",
+    ur: "لائیو ویب سائٹس، ابھی دیکھیں",
   } as Bi,
   portfolioHomeDesc: {
-    en: "A sample from each discipline we work in. Browse the full portfolio for demos, galleries, and source links.",
-    ur: "ہمارے ہر شعبے کا ایک نمونہ۔ ڈیمو، گیلری اور سورس لنکس کے لیے مکمل پورٹ فولیو ملاحظہ کریں۔",
+    en: "Explore the websites we have live, with desktop and mobile views in each project gallery.",
+    ur: "ہماری لائیو ویب سائٹس دیکھیں، ہر پروجیکٹ گیلری میں ڈیسک ٹاپ اور موبائل ویوز کے ساتھ۔",
   } as Bi,
   portfolioPageTitle: {
-    en: "Web, mobile & AI work we've shipped",
-    ur: "ویب، موبائل اور اے آئی پراجیکٹس جو ہم مکمل کر چکے ہیں",
+    en: "Our live websites",
+    ur: "ہماری لائیو ویب سائٹس",
   } as Bi,
   portfolioPageDesc: {
-    en: "A closer look at real interfaces we've designed and built, filter by the kind of project you're planning.",
-    ur: "ان اصل انٹرفیسز پر ایک قریبی نظر جو ہم نے ڈیزائن اور تیار کیے ہیں، اپنے منصوبے کی قسم کے مطابق فلٹر کریں۔",
+    en: "View each live project and browse its original desktop and mobile screenshots.",
+    ur: "ہر لائیو پروجیکٹ دیکھیں اور اس کے اصل ڈیسک ٹاپ اور موبائل اسکرین شاٹس براؤز کریں۔",
   } as Bi,
   allWork: { en: "All Work", ur: "تمام کام" } as Bi,
   webDevelopment: { en: "Web Development", ur: "ویب ڈویلپمنٹ" } as Bi,
-  mobileApps: { en: "Mobile Apps", ur: "موبائل ایپس" } as Bi,
-  aiSolutions: { en: "AI Solutions", ur: "اے آئی حل" } as Bi,
   gallery: { en: "Gallery", ur: "گیلری" } as Bi,
   keyFeatures: { en: "Key Features", ur: "اہم خصوصیات" } as Bi,
   wantSomethingLikeThis: {
@@ -86,29 +82,6 @@ export const ui = {
     ur: "آئیے آپ کے منصوبے اور اس کی ضروریات پر بات کرتے ہیں۔",
   } as Bi,
   client: { en: "Client", ur: "کلائنٹ" } as Bi,
-
-  caseStudiesEyebrow: { en: "Case Studies", ur: "کیس اسٹڈیز" } as Bi,
-  caseStudiesHomeTitle: { en: "Real systems, real results", ur: "حقیقی نظام، حقیقی نتائج" } as Bi,
-  caseStudiesHomeDesc: {
-    en: "A look at how FabzWorks platforms have changed the way our clients actually run their day-to-day operations.",
-    ur: "دیکھیں کہ فیبز ورکس کے پلیٹ فارمز نے ہمارے کلائنٹس کے روزمرہ کام کاج کو کس طرح بدلا ہے۔",
-  } as Bi,
-  caseStudiesPageTitle: {
-    en: "Real systems, real operational change",
-    ur: "حقیقی نظام، حقیقی آپریشنل تبدیلی",
-  } as Bi,
-  caseStudiesPageDesc: {
-    en: "Every project below started as a discovery conversation like the one we'd have with you.",
-    ur: "ذیل کا ہر منصوبہ ایک ابتدائی گفتگو سے شروع ہوا، بالکل ویسے ہی جیسے ہم آپ کے ساتھ کریں گے۔",
-  } as Bi,
-  theChallenge: { en: "The Challenge", ur: "چیلنج" } as Bi,
-  ourSolution: { en: "Our Solution", ur: "ہمارا حل" } as Bi,
-  servicesInvolved: { en: "Services Involved", ur: "شامل سروسز" } as Bi,
-  similarChallenge: { en: "Have a similar challenge?", ur: "کیا آپ کو بھی ایسا ہی چیلنج درپیش ہے؟" } as Bi,
-  talkThroughSimilarProject: {
-    en: "Let's talk through what a project like this could look like for you.",
-    ur: "آئیے بات کرتے ہیں کہ آپ کے لیے ایسا منصوبہ کیسا ہو سکتا ہے۔",
-  } as Bi,
 
   teamEyebrow: { en: "Our Team", ur: "ہماری ٹیم" } as Bi,
   teamHomeTitle: { en: "The people behind every build", ur: "ہر تعمیر کے پیچھے موجود لوگ" } as Bi,

@@ -27,12 +27,17 @@ export async function generateMetadata({
 
 export default async function PortfolioDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ view?: string }>;
 }) {
   const { slug } = await params;
+  const { view } = await searchParams;
   const project = portfolioProjects.find((p) => p.slug === slug);
   if (!project) notFound();
+  const showMobileGallery = view === "mobile" && !!project.mobileGallery?.length;
+  const gallery = showMobileGallery ? project.mobileGallery! : project.gallery;
 
   return (
     <article className="py-14 sm:py-20">
@@ -46,7 +51,7 @@ export default async function PortfolioDetailPage({
                 {project.icon}
               </span>
               <div>
-                <Badge><Bi t={project.categoryLabel} /></Badge>
+                <Badge><Bi t={showMobileGallery ? { en: "Mobile Apps", ur: "موبائل ایپس" } : project.categoryLabel} /></Badge>
                 <h1 className="mt-1 text-2xl font-bold text-[var(--text)] sm:text-3xl">
                   {project.title}
                 </h1>
@@ -116,7 +121,7 @@ export default async function PortfolioDetailPage({
             <Bi t={ui.gallery} />
           </h2>
           <div className="mt-5">
-            <Carousel images={project.gallery} category={project.category} />
+            <Carousel images={gallery} category={showMobileGallery ? "mobile" : project.category} url={project.demoUrl} autoPlay={showMobileGallery} />
           </div>
         </div>
 

@@ -9,12 +9,8 @@ import Footer from "@/components/organisms/Footer";
 import WhatsAppButton from "@/components/organisms/WhatsAppButton";
 import ChatWidget from "@/components/organisms/ChatWidget";
 
-// NOTE: next/font/google requires live network access to fonts.googleapis.com
-// at build time, which isn't available in every environment. We use curated
-// system font stacks defined in globals.css instead (see --font-display,
-// --font-sans, --font-mono) so the build is fully offline-safe. If you have
-// network access, you can swap these for next/font/google imports — see
-// docs/PROJECT_GUIDE.md for instructions.
+// Latin text uses system font stacks for offline-safe builds. Urdu uses a
+// locally bundled Noto Nastaliq Urdu font declared in globals.css.
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.fabzworks.com"),
@@ -75,12 +71,14 @@ const THEME_INIT_SCRIPT = `
   try {
     var mode = localStorage.getItem('fabzworks-mode') || 'dark';
     var accent = localStorage.getItem('fabzworks-accent') || 'gold';
-    var lang = localStorage.getItem('fabzworks-lang') || 'en';
+    var savedLang = localStorage.getItem('fabzworks-lang');
+    var lang = savedLang === 'ur' ? 'ur' : 'en';
     document.documentElement.classList.toggle('dark', mode === 'dark');
     document.documentElement.setAttribute('data-accent', accent);
     document.documentElement.setAttribute('lang', lang === 'ur' ? 'ur' : 'en');
     document.documentElement.setAttribute('dir', lang === 'ur' ? 'rtl' : 'ltr');
     document.documentElement.classList.toggle('font-urdu', lang === 'ur');
+    document.documentElement.classList.toggle('language-pending', lang === 'ur');
   } catch (e) {}
 })();
 `;

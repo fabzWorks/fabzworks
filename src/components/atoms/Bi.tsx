@@ -3,6 +3,12 @@
 import { useLanguage } from "@/lib/language-context";
 import type { Bi as BiType } from "@/types";
 
+function resolveText(t: BiType | undefined, lang: "en" | "ur", en?: string, ur?: string) {
+  const selected = lang === "ur" ? t?.ur ?? ur : t?.en ?? en;
+  if (typeof selected === "string" && selected.trim()) return selected;
+  return t?.en?.trim() || en?.trim() || t?.ur?.trim() || ur?.trim() || "";
+}
+
 /**
  * Renders bilingual text based on the active language. Works inside
  * server-component pages too, since this leaf itself is a client
@@ -26,12 +32,12 @@ export default function Bi({
   className?: string;
 }) {
   const { lang } = useLanguage();
-  const text = t ? (lang === "ur" ? t.ur : t.en) : lang === "ur" ? ur : en;
-  return <As className={className}>{text}</As>;
+  const text = resolveText(t, lang, en, ur);
+  return <As lang={lang} className={className}>{text}</As>;
 }
 
 /** Hook form for use inside other client components / event handlers. */
 export function useBi() {
   const { lang } = useLanguage();
-  return (t: BiType) => (lang === "ur" ? t.ur : t.en);
+  return (t: BiType) => resolveText(t, lang);
 }

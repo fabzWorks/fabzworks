@@ -3,7 +3,6 @@ import { services } from "@/data/services";
 import { team } from "@/data/team";
 import { blogPosts } from "@/data/blog";
 import { jobs } from "@/data/careers";
-import { caseStudies } from "@/data/case-studies";
 import { portfolioProjects } from "@/data/portfolio";
 
 // NOTE: replace with your real production domain before deploying.
@@ -15,7 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/services",
     "/portfolio",
-    "/case-studies",
     "/team",
     "/testimonials",
     "/blog",
@@ -39,12 +37,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...portfolioProjects.map((p) => ({
       url: `${BASE_URL}/portfolio/${p.slug}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
-    ...caseStudies.map((c) => ({
-      url: `${BASE_URL}/case-studies/${c.slug}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.6,

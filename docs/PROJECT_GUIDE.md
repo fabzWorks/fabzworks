@@ -42,7 +42,6 @@ Every piece of content on the site comes from a file in `src/data/`:
 | `team.ts` | Team grid + `/team/[slug]` profiles |
 | `blog.ts` | Blog grid + `/blog/[slug]` articles |
 | `careers.ts` | Careers list + `/careers/[slug]` + apply form job info |
-| `case-studies.ts` | Case study cards + detail pages |
 | `testimonials.ts` | The rotating testimonial on the homepage |
 | `faqs.ts` | The FAQ accordion |
 | `stats.ts` | The stat numbers in the hero and About page |
@@ -93,7 +92,7 @@ pattern for `/careers/[slug]/apply`. If you want to add this pattern to
 something else (say, blog posts), copy the `@modal` folder structure and
 point it at a new content component.
 
-Blog posts, services, and case studies intentionally use **plain detail
+Blog posts and services intentionally use **plain detail
 pages** instead of modals — for content people read start-to-finish, a
 full page (with its own URL, good for SEO and sharing) is the better UX.
 The spec allowed either, so we used whichever pattern fit each content
@@ -190,11 +189,9 @@ rewriting the UI:
 
 ## 9. Design notes
 
-- **Fonts:** the project uses curated system font stacks (no external
-  font downloads needed, so it builds fully offline). If you have
-  internet access at build time and prefer Google Fonts, swap the
-  `--font-display` / `--font-sans` / `--font-mono` variables in
-  `globals.css` for a `next/font/google` import in `app/layout.tsx`.
+- **Fonts:** Latin text uses curated system font stacks. Urdu uses locally
+  bundled Noto Nastaliq Urdu regular and bold files under `public/fonts/`,
+  so the Urdu layout does not depend on fonts installed on a visitor's device.
 - **Icons:** from `lucide-react`. Note that this package doesn't ship
   trademarked brand logos (LinkedIn, GitHub, etc. as literal logos) — the
   team page uses neutral icons for social links instead. Swap in your own
@@ -228,6 +225,8 @@ The whole site — not just the navbar — is bilingual. Here's how it works:
   objects too, using the shared `Bi` type from `src/types/index.ts`. So
   translating a blog post, a team bio, or a service description is a
   data change, not a component change.
+- **Missing or blank Urdu strings** fall back to English instead of rendering
+  empty text. Stored language values are validated before they affect layout.
 - The **LanguageSwitcher** (`src/components/molecules/LanguageSwitcher.tsx`)
   sits next to the theme switcher in the navbar and flips `lang` between
   `en`/`ur` site-wide.
@@ -242,17 +241,14 @@ this means touching the data files), and extend `Lang` in
 
 ## 12. Portfolio, real images, and the carousel
 
-- `src/data/portfolio.ts` holds 8 sample projects across Web, Mobile,
-  and AI, each with a `gallery` array of real photo URLs (via
-  `picsum.photos`, a free stock-photo placeholder service) instead of
-  fake icons — swap these `src` values for real product screenshots
-  whenever you have them.
+- `src/data/portfolio.ts` holds the supplied live websites. Each
+  project links to its live site and has original desktop and mobile
+  screenshots in `public/images/portfolio/`.
 - `src/components/molecules/ImageFrame.tsx` wraps a photo in a browser
   chrome bar (web/AI projects) or a phone bezel (mobile projects) purely
   as CSS decoration around the real image.
-- `src/components/molecules/Carousel.tsx` is a small reusable,
-  auto-playing carousel (arrows + dot indicators) used on each portfolio
-  detail page to browse the full gallery.
+- `src/components/molecules/Carousel.tsx` is a reusable gallery with
+  arrow and dot controls. On narrow screens it opens the mobile view first.
 - Team member photos (`src/data/team.ts`) and testimonial avatars
   (`src/data/testimonials.ts`) use `i.pravatar.cc`, a free placeholder
   headshot service — replace with real staff/client photos when ready.

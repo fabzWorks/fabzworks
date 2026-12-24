@@ -9,8 +9,9 @@ export default function LanguageSwitcher() {
 
   return (
     <button
+      type="button"
       onClick={toggleLang}
-      aria-label="Switch language / زبان تبدیل کریں"
+      aria-label={lang === "en" ? "Switch to Urdu" : "Switch to English"}
       className="relative flex h-9 items-center gap-1.5 rounded-full border border-[var(--border)] px-3 text-xs font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
     >
       <Languages size={14} />

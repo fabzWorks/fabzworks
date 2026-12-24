@@ -25,14 +25,14 @@ export interface TeamMember {
   slug: string;
   name: string;
   role: Bi;
-  photo: string;
+  photo?: string;
   bio: Bi;
   longBio: Bi;
-  skills: string[];
-  experience: Bi;
-  location: Bi;
-  email: string;
-  socials: { title: string; href: string; icon: "linkedin" | "github" | "dribbble" | "twitter" }[];
+  skills?: string[];
+  experience?: Bi;
+  location?: Bi;
+  email?: string;
+  socials?: { title: string; href: string; icon: "linkedin" | "github" | "dribbble" | "twitter" }[];
 }
 
 export interface ServiceItem {
@@ -128,6 +128,7 @@ export type PortfolioCategory = "web" | "mobile" | "ai";
 export interface GalleryImage {
   src: string;
   label: Bi;
+  device?: "desktop" | "mobile";
 }
 
 export interface PortfolioProject {
@@ -147,6 +148,7 @@ export interface PortfolioProject {
   githubUrl?: string;
   storeUrl?: string;
   gallery: GalleryImage[];
+  mobileGallery?: GalleryImage[];
 }
 
 export interface ChatMessage {

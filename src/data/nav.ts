@@ -21,7 +21,6 @@ export const navLinks: NavItem[] = [
     dropdown: [
       { href: "/about", icon: "🏢", label: { en: "About Us", ur: "ہمارے بارے میں" } },
       { href: "/team", icon: "👥", label: { en: "Our Team", ur: "ہماری ٹیم" } },
-      { href: "/case-studies", icon: "📊", label: { en: "Case Studies", ur: "کیس اسٹڈیز" } },
       { href: "/testimonials", icon: "💬", label: { en: "Testimonials", ur: "آراء" } },
       { href: "/careers", icon: "💼", label: { en: "Careers", ur: "کیریئر" } },
     ],
@@ -38,7 +37,6 @@ export const mobileNavLinks = [
   { href: "/medical-billing", icon: "🩺", label: { en: "Medical Billing", ur: "میڈیکل بلنگ" } },
   { href: "/about", icon: "🏢", label: { en: "About", ur: "ہمارے بارے میں" } },
   { href: "/team", icon: "👥", label: { en: "Team", ur: "ٹیم" } },
-  { href: "/case-studies", icon: "📊", label: { en: "Case Studies", ur: "کیس اسٹڈیز" } },
   { href: "/testimonials", icon: "💬", label: { en: "Testimonials", ur: "آراء" } },
   { href: "/blog", icon: "📝", label: { en: "Blog", ur: "بلاگ" } },
   { href: "/careers", icon: "💼", label: { en: "Careers", ur: "کیریئر" } },
@@ -48,14 +46,13 @@ export const mobileNavLinks = [
 export const socialLinks: SocialLink[] = [
   { label: "in", title: "LinkedIn", href: "#" },
   { label: "gh", title: "GitHub", href: "#" },
-  { label: "wa", title: "WhatsApp", href: "https://wa.me/923000000000" },
+  { label: "wa", title: "WhatsApp", href: "https://wa.me/923109165175" },
 ];
 
 export const siteMap = [
   { href: "/services", icon: "🏗️", label: { en: "Services", ur: "سروسز" }, desc: { en: "ERP, Web, Mobile, AI & Automation", ur: "ای آر پی، ویب، موبائل، اے آئی اور آٹومیشن" } },
   { href: "/portfolio", icon: "🖼️", label: { en: "Portfolio", ur: "پورٹ فولیو" }, desc: { en: "Web, mobile & AI projects we've shipped", ur: "ویب، موبائل اور اے آئی پراجیکٹس" } },
   { href: "/medical-billing", icon: "🩺", label: { en: "Medical Billing", ur: "میڈیکل بلنگ" }, desc: { en: "RCM & claims processing services", ur: "آر سی ایم اور کلیمز پروسیسنگ سروسز" } },
-  { href: "/case-studies", icon: "📊", label: { en: "Case Studies", ur: "کیس اسٹڈیز" }, desc: { en: "Real systems we've designed & shipped", ur: "حقیقی نظام جو ہم نے تیار کیے" } },
   { href: "/about", icon: "🏢", label: { en: "About Us", ur: "ہمارے بارے میں" }, desc: { en: "Who we are & what drives us", ur: "ہم کون ہیں اور ہمارا مقصد کیا ہے" } },
   { href: "/team", icon: "👥", label: { en: "Our Team", ur: "ہماری ٹیم" }, desc: { en: "Meet the people behind FabzWorks", ur: "فیبز ورکس کے پیچھے موجود لوگوں سے ملیں" } },
   { href: "/testimonials", icon: "💬", label: { en: "Testimonials", ur: "آراء" }, desc: { en: "What our clients say about working with us", ur: "کلائنٹس ہمارے ساتھ کام کرنے کے بارے میں کیا کہتے ہیں" } },

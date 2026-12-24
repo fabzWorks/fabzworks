@@ -2,7 +2,6 @@ import Hero from "@/components/organisms/Hero";
 import ServicesSection from "@/components/organisms/ServicesSection";
 import PortfolioPreview from "@/components/organisms/PortfolioPreview";
 import AICapabilities from "@/components/organisms/AICapabilities";
-import CaseStudiesPreview from "@/components/organisms/CaseStudiesPreview";
 import TeamPreview from "@/components/organisms/TeamPreview";
 import CEOMessage from "@/components/organisms/CEOMessage";
 import TestimonialsSection from "@/components/organisms/TestimonialsSection";
@@ -17,7 +16,6 @@ export default function Home() {
       <ServicesSection />
       <PortfolioPreview />
       <AICapabilities />
-      <CaseStudiesPreview />
       <TeamPreview />
       <CEOMessage />
       <TestimonialsSection />

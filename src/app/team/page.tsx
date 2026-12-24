@@ -5,6 +5,7 @@ import PageHero from "@/components/molecules/PageHero";
 import Bi from "@/components/atoms/Bi";
 import { team } from "@/data/team";
 import { ui } from "@/lib/i18n";
+import PersonAvatar from "@/components/molecules/PersonAvatar";
 
 export const metadata: Metadata = {
   title: "Our Team",
@@ -28,10 +29,7 @@ export default function TeamPage() {
                 href={`/team/${m.slug}`}
                 className="card-surface group flex flex-col items-center rounded-2xl border p-7 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-xl"
               >
-                <div className="h-20 w-20 overflow-hidden rounded-2xl shadow-lg ring-1 ring-[var(--border)] transition-transform duration-300 group-hover:scale-105">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={m.photo} alt={m.name} className="h-full w-full object-cover" loading="lazy" />
-                </div>
+                <PersonAvatar name={m.name} photo={m.photo} className="h-20 w-20 rounded-2xl shadow-lg ring-1 ring-[var(--border)] transition-transform duration-300 group-hover:scale-105" />
                 <p className="mt-4 text-base font-semibold text-[var(--text)]">
                   {m.name}
                 </p>

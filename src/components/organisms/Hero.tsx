@@ -46,8 +46,8 @@ export default function Hero() {
             <LinkButton href="/contact" size="lg" icon={<ArrowIcon size={17} />}>
               <Bi t={ui.startProject} />
             </LinkButton>
-            <LinkButton href="/case-studies" variant="outline" size="lg">
-              <Bi t={ui.viewAllCaseStudies} />
+            <LinkButton href="/portfolio" variant="outline" size="lg">
+              <Bi t={ui.viewFullPortfolio} />
             </LinkButton>
           </div>
 

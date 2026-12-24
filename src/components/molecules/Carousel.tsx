@@ -10,17 +10,25 @@ import type { GalleryImage, PortfolioCategory } from "@/types";
 export default function Carousel({
   images,
   category,
+  url,
   autoPlay = true,
   interval = 3800,
 }: {
   images: GalleryImage[];
   category: PortfolioCategory;
+  url?: string;
   autoPlay?: boolean;
   interval?: number;
 }) {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const t = useBi();
+
+  useEffect(() => {
+    if (!window.matchMedia("(max-width: 639px)").matches) return;
+    const mobileIndex = images.findIndex((image) => image.device === "mobile");
+    if (mobileIndex > -1) setIndex(mobileIndex);
+  }, [images]);
 
   const go = useCallback(
     (i: number) => {
@@ -59,6 +67,8 @@ export default function Carousel({
               src={current.src}
               alt={t(current.label)}
               category={category}
+              device={current.device}
+              url={url}
               className="mx-auto w-full max-w-lg"
               priority={index === 0}
             />
@@ -88,11 +98,30 @@ export default function Carousel({
         )}
       </div>
 
-      {images.length > 1 && (
+      {images.length >= 4 ? (
+        <div dir="ltr" className="mx-0 mt-5 grid max-w-3xl grid-cols-3 gap-3 sm:gap-4" aria-label="Gallery images">
+          {images.map((image, i) => (
+            <button
+              key={image.src}
+              type="button"
+              onClick={() => go(i)}
+              aria-label={`Show ${t(image.label)}`}
+              aria-current={i === index ? "true" : undefined}
+              className={`relative aspect-[9/16] w-full justify-self-center overflow-hidden rounded-xl border-2 bg-[var(--surface)] transition ${
+                i === index ? "border-[var(--accent)] shadow-md" : "border-[var(--border)] opacity-75 hover:opacity-100"
+              }`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={image.src} alt="" className="h-full w-full object-cover object-top" loading="lazy" />
+            </button>
+          ))}
+        </div>
+      ) : images.length > 1 ? (
         <div className="mt-4 flex justify-center gap-1.5">
           {images.map((_, i) => (
             <button
               key={i}
+              type="button"
               onClick={() => go(i)}
               aria-label={`Go to image ${i + 1}`}
               className={`h-1.5 rounded-full transition-all ${
@@ -101,7 +130,7 @@ export default function Carousel({
             />
           ))}
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

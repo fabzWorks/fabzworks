@@ -3,6 +3,7 @@
 import {
   createContext,
   useContext,
+  useCallback,
   useEffect,
   useState,
   type ReactNode,
@@ -19,28 +20,49 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 const LANG_KEY = "fabzworks-lang";
 
+function readStoredLanguage(): Lang {
+  try {
+    return window.localStorage.getItem(LANG_KEY) === "ur" ? "ur" : "en";
+  } catch {
+    return "en";
+  }
+}
+
+function applyLanguage(lang: Lang) {
+  const root = document.documentElement;
+  root.setAttribute("lang", lang);
+  root.setAttribute("dir", lang === "ur" ? "rtl" : "ltr");
+  root.classList.toggle("font-urdu", lang === "ur");
+  root.classList.remove("language-pending");
+  try {
+    window.localStorage.setItem(LANG_KEY, lang);
+  } catch {
+    // The language still works for this visit if storage is unavailable.
+  }
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
-  const [mounted, setMounted] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(LANG_KEY) as Lang | null;
+    const stored = readStoredLanguage();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration of client-only localStorage state, cannot run during render (SSR has no localStorage)
-    if (stored) setLangState(stored);
-    setMounted(true);
+    setLangState(stored);
+    setReady(true);
   }, []);
 
   useEffect(() => {
-    if (!mounted) return;
-    const root = document.documentElement;
-    root.setAttribute("lang", lang === "ur" ? "ur" : "en");
-    root.setAttribute("dir", lang === "ur" ? "rtl" : "ltr");
-    root.classList.toggle("font-urdu", lang === "ur");
-    window.localStorage.setItem(LANG_KEY, lang);
-  }, [lang, mounted]);
+    if (ready) applyLanguage(lang);
+  }, [lang, ready]);
 
-  const setLang = (l: Lang) => setLangState(l);
-  const toggleLang = () => setLangState((l) => (l === "en" ? "ur" : "en"));
+  const setLang = useCallback((next: Lang) => {
+    applyLanguage(next);
+    setLangState(next);
+  }, []);
+  const toggleLang = useCallback(() => {
+    setLang(lang === "en" ? "ur" : "en");
+  }, [lang, setLang]);
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, toggleLang }}>

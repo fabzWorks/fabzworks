@@ -1,8 +1,8 @@
 export const contactDetails = {
   email: "hello@fabzworks.com",
   supportEmail: "support@fabzworks.com",
-  phone: "+92 300 0000000",
-  whatsapp: "https://wa.me/923000000000",
+  phone: "+92 310 9165175",
+  whatsapp: "https://wa.me/923109165175",
   address: "Blue Area, Rawalpindi, Punjab, Pakistan",
   hours: "Mon - Fri, 9:00 AM - 6:00 PM PKT",
 };

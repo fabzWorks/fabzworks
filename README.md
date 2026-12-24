@@ -4,8 +4,8 @@ A Next.js (App Router) + TypeScript + Tailwind CSS marketing site for
 FabzWorks, an IT services company (ERP, CRM, web, mobile, AI, automation,
 integrations, and custom software).
 
-Fully functional on static data — every service, team member, blog post,
-job listing, and case study is clickable and opens a real detail view.
+The portfolio contains the supplied live websites, each with desktop
+and mobile screenshots in its gallery. Other content is currently static.
 Includes dark/light mode with 4 accent themes, a working (demo) auth flow,
 a job-application flow, and a Resend-ready contact form.
 
