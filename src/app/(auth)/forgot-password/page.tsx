@@ -1,17 +1,23 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Mail, Loader2, CheckCircle2, ArrowLeft, ArrowRight } from "lucide-react";
+import { Mail, CheckCircle2, ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/atoms/Button";
 import Bi, { useBi } from "@/components/atoms/Bi";
 import { ui } from "@/lib/i18n";
+import { useGlobalLoader } from "@/lib/loading-context";
 import { useLanguage } from "@/lib/language-context";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
+  const { setLoading: setGlobalLoading } = useGlobalLoader();
+  useEffect(() => {
+    setGlobalLoading("forgot-password-forgot-password", loading);
+    return () => setGlobalLoading("forgot-password-forgot-password", false);
+  }, [loading, setGlobalLoading]);
   const [sent, setSent] = useState(false);
   const t = useBi();
   const { lang } = useLanguage();
@@ -83,9 +89,7 @@ export default function ForgotPasswordPage() {
           size="lg"
           className="w-full"
           disabled={loading}
-          icon={loading ? <Loader2 size={16} className="animate-spin" /> : undefined}
-          iconPosition="left"
-        >
+                  >
           {loading ? t(ui.sendingLink) : t(ui.sendResetLink)}
         </Button>
       </form>

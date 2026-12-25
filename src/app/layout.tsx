@@ -4,10 +4,8 @@ import { ThemeProvider } from "@/lib/theme-context";
 import { LanguageProvider } from "@/lib/language-context";
 import { ToastProvider } from "@/lib/toast-context";
 import { AuthProvider } from "@/lib/auth-context";
-import Navbar from "@/components/organisms/Navbar";
-import Footer from "@/components/organisms/Footer";
-import WhatsAppButton from "@/components/organisms/WhatsAppButton";
-import ChatWidget from "@/components/organisms/ChatWidget";
+import AppFrame from "@/components/organisms/AppFrame";
+import { LoadingProvider } from "@/lib/loading-context";
 
 // Latin text uses system font stacks for offline-safe builds. Urdu uses a
 // locally bundled Noto Nastaliq Urdu font declared in globals.css.
@@ -103,17 +101,15 @@ export default function RootLayout({
           <LanguageProvider>
           <ToastProvider>
             <AuthProvider>
-              <a
-                href="#main-content"
-                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300] focus:rounded-lg focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-[var(--bg)]"
-              >
-                Skip to content
-              </a>
-              <Navbar />
-              <main id="main-content">{children}</main>
-              <Footer />
-              <WhatsAppButton />
-              <ChatWidget />
+              <LoadingProvider>
+                <a
+                  href="#main-content"
+                  className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300] focus:rounded-lg focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-[var(--bg)]"
+                >
+                  Skip to content
+                </a>
+                <AppFrame>{children}</AppFrame>
+              </LoadingProvider>
             </AuthProvider>
           </ToastProvider>
           </LanguageProvider>

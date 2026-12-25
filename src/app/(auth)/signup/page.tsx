@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertCircle, Loader2, Mail, Lock, User, Eye, EyeOff } from "lucide-react";
+import { AlertCircle, Mail, Lock, User, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/atoms/Button";
 import Bi, { useBi } from "@/components/atoms/Bi";
 import { ui } from "@/lib/i18n";
+import { useGlobalLoader } from "@/lib/loading-context";
 import { useAuth } from "@/lib/auth-context";
 import { useToast } from "@/lib/toast-context";
 
@@ -17,6 +18,11 @@ export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const { setLoading: setGlobalLoading } = useGlobalLoader();
+  useEffect(() => {
+    setGlobalLoading("signup-signup", loading);
+    return () => setGlobalLoading("signup-signup", false);
+  }, [loading, setGlobalLoading]);
   const { signup } = useAuth();
   const { push } = useToast();
   const router = useRouter();
@@ -30,6 +36,7 @@ export default function SignupPage() {
     setLoading(false);
     if (result.ok) {
       push("Account created — welcome to FabzWorks!", "success");
+      setGlobalLoading("route", true);
       router.push("/");
     } else {
       setError(result.error || "Something went wrong.");
@@ -112,9 +119,7 @@ export default function SignupPage() {
           size="lg"
           className="w-full"
           disabled={loading}
-          icon={loading ? <Loader2 size={16} className="animate-spin" /> : undefined}
-          iconPosition="left"
-        >
+                  >
           {loading ? t(ui.creatingAccount) : t(ui.createAccountBtn)}
         </Button>
       </form>

@@ -1,12 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   CheckCircle2,
   AlertCircle,
   Upload,
-  Loader2,
   FileText,
 } from "lucide-react";
 import type { JobOpening, ApplyFormState } from "@/types";
@@ -14,6 +13,7 @@ import { Button } from "@/components/atoms/Button";
 import Bi, { useBi } from "@/components/atoms/Bi";
 import { ui } from "@/lib/i18n";
 import { useToast } from "@/lib/toast-context";
+import { useGlobalLoader } from "@/lib/loading-context";
 
 const emptyForm: ApplyFormState = {
   fullName: "",
@@ -44,6 +44,12 @@ export default function ApplyForm({ job }: { job: JobOpening }) {
   const [errors, setErrors] = useState<Partial<Record<keyof ApplyFormState, string>>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const { push } = useToast();
+  const { setLoading } = useGlobalLoader();
+
+  useEffect(() => {
+    setLoading("application-form", status === "submitting");
+    return () => setLoading("application-form", false);
+  }, [status, setLoading]);
   const t = useBi();
 
   const update = (field: keyof ApplyFormState, value: string) => {
@@ -213,9 +219,7 @@ export default function ApplyForm({ job }: { job: JobOpening }) {
         size="lg"
         className="w-full"
         disabled={status === "submitting"}
-        icon={status === "submitting" ? <Loader2 size={16} className="animate-spin" /> : undefined}
-        iconPosition="left"
-      >
+              >
         {status === "submitting" ? t(ui.submittingApplication) : `${t(ui.applyFor)} ${t(job.title)}`}
       </Button>
     </form>

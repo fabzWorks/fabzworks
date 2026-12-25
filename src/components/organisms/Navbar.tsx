@@ -46,7 +46,7 @@ export default function Navbar() {
     >
       
       <div className="container-page flex h-16 sm:h-[70px] items-center justify-between">
-        {/* <Logo /> */}
+        <Logo size={38} />
 
         <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
           {navLinks.map((link) => (

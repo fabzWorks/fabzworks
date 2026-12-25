@@ -2,11 +2,12 @@
 
 import { useActionState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Send } from "lucide-react";
 import { submitContactForm, type ContactState } from "@/lib/actions";
 import { Button } from "@/components/atoms/Button";
 import Bi, { useBi } from "@/components/atoms/Bi";
 import { useToast } from "@/lib/toast-context";
+import { useGlobalLoader } from "@/lib/loading-context";
 import { services } from "@/data/services";
 import { ui } from "@/lib/i18n";
 
@@ -15,11 +16,17 @@ const initialState: ContactState = { ok: false, message: "" };
 export default function ContactForm() {
   const [state, formAction, pending] = useActionState(submitContactForm, initialState);
   const { push } = useToast();
+  const { setLoading } = useGlobalLoader();
   const t = useBi();
 
   useEffect(() => {
     if (state.message && state.ok) push(state.message, "success");
   }, [state, push]);
+
+  useEffect(() => {
+    setLoading("contact-form", pending);
+    return () => setLoading("contact-form", false);
+  }, [pending, setLoading]);
 
   if (state.ok) {
     return (
@@ -120,7 +127,7 @@ export default function ContactForm() {
         size="lg"
         className="w-full"
         disabled={pending}
-        icon={pending ? <Loader2 size={16} className="animate-spin" /> : <Send size={15} />}
+        icon={pending ? undefined : <Send size={15} />}
         iconPosition="left"
       >
         {pending ? t(ui.sendingMessage) : t(ui.sendMessage)}

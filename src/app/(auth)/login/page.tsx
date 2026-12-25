@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertCircle, Loader2, Mail, Lock, Eye, EyeOff } from "lucide-react";
+import { AlertCircle, Mail, Lock, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/atoms/Button";
 import Bi, { useBi } from "@/components/atoms/Bi";
 import { ui } from "@/lib/i18n";
+import { useGlobalLoader } from "@/lib/loading-context";
 import { useAuth } from "@/lib/auth-context";
 import { useToast } from "@/lib/toast-context";
 
@@ -16,6 +17,11 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const { setLoading: setGlobalLoading } = useGlobalLoader();
+  useEffect(() => {
+    setGlobalLoading("login-login", loading);
+    return () => setGlobalLoading("login-login", false);
+  }, [loading, setGlobalLoading]);
   const { login } = useAuth();
   const { push } = useToast();
   const router = useRouter();
@@ -29,6 +35,7 @@ export default function LoginPage() {
     setLoading(false);
     if (result.ok) {
       push("Welcome back!", "success");
+      setGlobalLoading("route", true);
       router.push("/");
     } else {
       setError(result.error || "Something went wrong.");
@@ -101,9 +108,7 @@ export default function LoginPage() {
           size="lg"
           className="w-full"
           disabled={loading}
-          icon={loading ? <Loader2 size={16} className="animate-spin" /> : undefined}
-          iconPosition="left"
-        >
+                  >
           {loading ? t(ui.loggingIn) : t(ui.logIn)}
         </Button>
       </form>
